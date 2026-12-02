@@ -53,6 +53,17 @@ code,.tc{font-family:Consolas,Menlo,monospace;font-size:.9em;background:var(--so
 .qa details p{margin:4px 0 0;padding:8px 10px;border-left:4px solid var(--ok);background:var(--soft);border-radius:0 8px 8px 0}
 table.t{width:100%;border-collapse:collapse;font-size:.88em;margin:6px 0 10px}
 table.t td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}table.t td:first-child{font-weight:700}
+.pre{margin:0 0 8px}
+.pre>button{width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--blue);background:var(--soft);color:var(--navy);font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pre>button span{font-weight:400;font-size:.8em;color:var(--muted)}
+.pb{background:var(--panel);border:2px solid var(--blue);border-top:0;border-radius:0 0 12px 12px;padding:10px 14px;margin-top:-4px}
+.pb h3{margin:10px 0 4px;font-size:.72em;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}.pb h3:first-child{margin-top:2px}
+.pb p{margin:0 0 .5em}
+.pb .pl{border-left:4px solid var(--blue);padding:2px 0 2px 10px;margin:0 0 8px}.pb .pl b{display:block;color:var(--navy)}
+.pb dl{margin:0;display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:3px 12px}.pb dt{font-weight:700;color:var(--navy)}.pb dd{margin:0}
+.pb ul{margin:0 0 .4em;padding-left:20px}.pb li{margin:0 0 3px}
+.pb.pv{border-color:var(--ok)}
+@media (max-width:600px){.pb dl{grid-template-columns:1fr}.pb dd{margin:0 0 6px}}
 .done-row{margin:4px 0 8px}
 .done-row button{width:100%;padding:11px;border-radius:12px;border:2px solid var(--ok);background:var(--panel);color:var(--ok);font-weight:700}
 .done-row button.on{background:var(--ok);color:#fff}
@@ -128,6 +139,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 14px 90px;font-size:13px;color:v
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="days.js"></script>
+<script src="prereq.js"></script>
 <script>
 (function(){
 var sb=supabase.createClient('https://blfgwysgekfqhcafofhe.supabase.co','sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV');
@@ -163,6 +175,8 @@ function render(k){
   }else{
     d=DAYS[k-1];
     h+='<div class="dh"><div class="k">Day '+d.n+' · '+E(d.wd)+'</div><h1>'+E(d.title)+'</h1></div>';
+    var PR=window.D30P&&window.D30P[k];
+    if(PR)h+='<div class="pre"><button type="button" id="pr" aria-expanded="false">📘 Day prerequisite notes — what, why and how we know it worked <span id="pa">Show ▾</span></button><div class="pb hide" id="pbd">'+preHtml(PR)+'</div></div>';
     h+=sec('','Objective',P(d.obj));
     h+=sec('','Systems and roles',P(d.sys));
     h+=sec('gate','⛔ Safety gate',P(d.gate));
@@ -185,6 +199,7 @@ function render(k){
   a.querySelectorAll('.step').forEach(function(el){var n=el.getAttribute('data-n');
     el.querySelector('input').onchange=function(){get(k).steps[n]=this.checked;el.classList.toggle('done',this.checked);touch(k)};
     el.querySelector('.q').onclick=function(){var ta=$('ta');ta.value=(ta.value&&!/\n$/.test(ta.value)?ta.value+'\n':ta.value)+'Step '+n+': ';get(k).note=ta.value;touch(k);focusNotes(ta)}});
+  var pr=$('pr');if(pr)pr.onclick=function(){var b=$('pbd'),o=b.classList.toggle('hide');this.setAttribute('aria-expanded',String(!o));$('pa').textContent=o?'Show ▾':'Hide ▴'};
   var dc=$('dc');if(dc)dc.onclick=function(){var s=get(k);s.done=!s.done;touch(k);this.className=s.done?'on':'';this.textContent=s.done?'✔ Day complete (tap to undo)':'Mark this day complete'};
   $('pb').onclick=function(){if(prev!==null)render(prev)};$('nb2').onclick=function(){if(next!==null)render(next)};
 }
@@ -196,6 +211,12 @@ function drawNav(){
   var sn=$('sn'),keep=sn.scrollTop;sn.innerHTML=h;sn.scrollTop=keep;
   sn.querySelectorAll('button').forEach(function(b){b.onclick=function(){render(+b.getAttribute('data-k'))}});
   var c=sn.querySelector('.cur');if(c&&sn.offsetParent!==null){var r=c.getBoundingClientRect(),q=sn.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)sn.scrollTop+=r.top-q.top-60}}
+function preHtml(p){
+  var h='<h3>What this is</h3>'+P(p.what)+'<h3>What we will do, and why</h3>';
+  p.plan.forEach(function(x){h+='<div class="pl"><b>'+E(x[0])+'</b>'+R(x[1])+'</div>'});
+  h+='<h3>Words you need to know</h3><dl>';p.terms.forEach(function(t){h+='<dt>'+E(t[0])+'</dt><dd>'+R(t[1])+'</dd>'});h+='</dl>';
+  h+='<h3>How we know it worked</h3><ul>'+p.proof.map(function(x){return '<li>'+R(x)+'</li>'}).join('')+'</ul>';
+  h+='<h3>Common mistakes</h3><ul>'+p.watch.map(function(x){return '<li>'+R(x)+'</li>'}).join('')+'</ul>';return h}
 function lab(k){return k===null?'':k===0?'Start here':k===31?'Reference':'Day '+k}
 function focusNotes(ta){if(window.innerWidth<880)$('nts').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)},250)}
 /* ---------- saving ---------- */
