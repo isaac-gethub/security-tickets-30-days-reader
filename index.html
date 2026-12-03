@@ -47,6 +47,8 @@ code,.tc{font-family:Consolas,Menlo,monospace;font-size:.9em;background:var(--so
 .step.done .t{opacity:.72}
 .step .q{background:var(--soft);color:var(--blue);border:0;border-radius:8px;width:36px;height:36px;flex:none;font-size:16px}
 .qa{border-top:1px solid var(--line);padding:6px 0}.qa:first-of-type{border-top:0}
+.qa .tg{display:inline-block;font-size:.68em;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;background:var(--soft);color:var(--blue);border:1px solid var(--line)}
+.iqi{margin:0 0 6px;color:var(--mut,#555)}
 .qa .qq{font-weight:700;color:var(--navy);margin:0 0 2px}
 .qa details summary{cursor:pointer;color:var(--blue);font-weight:700;padding:5px 0;list-style:none}
 .qa details summary::-webkit-details-marker{display:none}
@@ -115,13 +117,39 @@ footer{max-width:1180px;margin:0 auto;padding:0 14px 90px;font-size:13px;color:v
  #bd{display:none}
 }
 @media print{.top,.dbar,.fab,.pn,.done-row{display:none}.sec,.nbox{break-inside:avoid}}
+/* landing */
+.land{max-width:1000px;margin:0 auto;padding:0 14px 40px}
+.land h1{font-size:26px;line-height:1.2;margin:6px 0 10px;color:#fff}.land h2{font-size:21px;line-height:1.25;margin:0 0 6px;color:var(--navy)}.land h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+.hero{background:linear-gradient(135deg,#1f3864,#0b5cad);color:#fff;border-radius:0 0 18px 18px;padding:22px 16px 18px;margin:0 -14px 12px}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}.lead{margin:0 0 12px;font-size:16px;line-height:1.5;opacity:.97}
+.ctas{display:flex;flex-direction:column;gap:8px}.ctas .btn{margin-top:0;text-align:center;text-decoration:none;display:block}.hero .btn{background:#fff;color:#1f3864}.hero .btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.stats b{display:block;font-size:26px;color:var(--blue)}.stats span{font-size:12px;color:var(--muted)}
+.ls{margin:0 0 20px}.sub{margin:0 0 10px;color:var(--muted);font-size:15px}
+.jobs{display:grid;gap:10px}.jb{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:12px}.jc{font-size:12px;font-weight:700;color:var(--blue)}.jm{font-size:13px;color:var(--muted);margin-bottom:6px}.jb p{margin:0 0 8px;font-size:14.5px}
+.kk{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.kk span{background:var(--soft);color:var(--navy);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.jf{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.jf a{color:var(--blue);font-weight:700;text-decoration:none}
+.mt{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}.mr{display:grid;grid-template-columns:1fr 92px;gap:8px;padding:9px 12px;border-top:1px solid var(--line);font-size:14.5px}.mr:first-child{border-top:0}.mh{background:var(--soft);font-weight:700;color:var(--navy);font-size:13px}.dy{font-weight:700;color:var(--blue);font-size:13px}
+.honest{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--nav);background:var(--navbg);border-radius:0 10px 10px 0;font-size:14px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:8px}.flow li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.flow b{display:block;color:var(--navy)}.flow span{font-size:14px;color:var(--muted)}
+.feats{display:grid;gap:10px}.ft{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.fi{font-size:24px;flex:none}.ft p{margin:0;font-size:14.5px}
+.sample{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.sample .qq{font-weight:700;color:var(--navy);margin:0 0 4px}.sample summary{cursor:pointer;color:var(--blue);font-weight:700;padding:5px 0}.sample details p{margin:4px 0 0;padding:8px 10px;border-left:4px solid var(--ok);background:var(--soft);border-radius:0 8px 8px 0}
+.end{background:var(--soft);border-radius:14px;padding:16px;text-align:center}.end .ctas{max-width:360px;margin:8px auto 0}
+.back{background:none;border:0;color:var(--blue);font-weight:700;padding:0 0 8px}
+@media (min-width:601px){.land h1{font-size:32px}.ctas{flex-direction:row}.ctas .btn{flex:1}.hero{border-radius:18px;margin:10px 0 12px;padding:28px 26px}.stats{grid-template-columns:repeat(4,1fr)}.flow{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:880px){.jobs{grid-template-columns:1fr 1fr}.feats{grid-template-columns:1fr 1fr}.land h1{font-size:36px}.mr{grid-template-columns:1fr 150px}}
+table.t{display:block;max-width:100%;overflow-x:auto}
 </style></head><body>
 <div class="top"><div class="ttl"><small>TIB Systems LLC · Hands-On Reader</small><b>Thirty Days in the Trenches</b></div>
+<button class="tb hide" id="tkb" type="button">Toolkit</button>
+<button class="tb hide" id="ov" type="button">About</button>
 <button class="tb hide" id="bd" type="button" aria-label="Open the day list">Days</button>
 <button class="tb hide" id="fm" type="button" aria-label="Smaller text">A−</button><button class="tb hide" id="fp" type="button" aria-label="Larger text">A+</button>
 <button class="tb hide" id="so" type="button">Sign out</button></div>
 
-<section class="sign" id="sign"><div class="card"><h2>Sign in with your TIB account</h2><p>Use the email and password for your enrolled TIB account. Your notes and progress are saved to your account.</p>
+<section id="land" class="hide"></section>
+<section id="tk" class="hide"></section>
+<section id="vf" class="hide"></section>
+<section class="sign hide" id="sign"><div class="card"><button class="back" id="bk" type="button">‹ About the course</button><h2>Sign in with your TIB account</h2><p>Use the email and password for your enrolled TIB account. Your notes and progress are saved to your account.</p>
 <label for="em">Email</label><input id="em" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
 <button class="btn" id="go" type="button">Sign in</button><p class="err" id="err"></p></div></section>
 
@@ -140,10 +168,19 @@ footer{max-width:1180px;margin:0 auto;padding:0 14px 90px;font-size:13px;color:v
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="days.js"></script>
 <script src="prereq.js"></script>
+<script src="iq.js"></script>
+<script src="landing.js"></script>
+<script src="tools.js"></script>
+<script src="tk_match.js"></script>
+<script src="tk_mock.js"></script>
+<script src="tickets.js"></script>
+<script src="tk_tickets.js"></script>
+<script src="tk_kit.js"></script>
+<script src="tk_pro.js"></script>
 <script>
 (function(){
 var sb=supabase.createClient('https://blfgwysgekfqhcafofhe.supabase.co','sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV');
-var $=function(i){return document.getElementById(i)};
+var $=function(i){return document.getElementById(i)};window.D30SB=sb;var VF=(new URLSearchParams(location.search).get('verify')||'').trim();
 var D=window.D30,DAYS=D.days,TABLE='d30_reader_notes',APP='thirty-days-reader';
 var uid=null,cur=0,S={},timer=null,LK='d30_last_day',FK='d30_fs';
 // S[day]={note:'',steps:{n:true},done:false,t:ms}
@@ -163,6 +200,7 @@ function render(k){
   cur=k;var a=$('art'),h='',d,prev,next;
   if(k===0){
     h+='<div class="dh"><div class="k">Start here</div><h1>How to use this reader and the safety rules</h1></div>';
+    h+=preBlock(0,'Background notes — what this tutorial is, why the rules exist and how to use it');
     h+=sec('','Systems at a glance',mix(D.front.systems));
     h+=sec('','How to use this tutorial',mix(D.front.how.slice(1)));
     h+=sec('gate','Safety rules — non-negotiable',mix(D.front.safety.slice(1)));
@@ -170,6 +208,7 @@ function render(k){
     prev=null;next=1;
   }else if(k===31){
     h+='<div class="dh"><div class="k">Reference</div><h1>Appendices A to D</h1></div>';
+    h+=preBlock(31,'Background notes — what each appendix is for and how to use it');
     [['A','Quick transaction reference card'],['B','Landscape and people mapping sheet'],['C','Escalation order card'],['D','Evidence and documentation standards']].forEach(function(x){var L=D.ref[x[0]].slice(1);h+=sec('','Appendix '+x[0]+' — '+x[1],mix(L))});
     prev=30;next=null;
   }else{
@@ -185,6 +224,8 @@ function render(k){
     h+=sec('','Verification',P(d.ver));
     h+=sec('','Assessment',P(d.ass));
     if(d.quiz.length)h+=sec('','Quiz — test yourself',d.quiz.map(function(q,i){return '<div class="qa"><p class="qq">Q'+(i+1)+'. '+R(q.q)+'</p><details><summary>Show the answer</summary><p>'+R(q.a)+'</p></details></div>'}).join(''));
+    var IQ=window.D30Q&&window.D30Q[k];
+    if(IQ&&IQ.length)h+=sec('','🎤 Interview practice — consolidate today',"<p class=\"iqi\">Questions an interviewer could ask about today's topic. Say your answer aloud first, then open the model answer and compare. <b>Often asked</b> = a theme that appears in published real-interview question lists. <b>Scenario</b> = written for this day.</p>"+IQ.map(function(q,i){return '<div class="qa"><p class="qq">Q'+(i+1)+'. '+R(q.q)+'<span class="tg">'+(q.t==='R'?'Often asked':'Scenario')+'</span></p><details><summary>Show a model answer</summary><p>'+R(q.a)+'</p></details></div>'}).join(''));
     h+='<div class="done-row"><button id="dc" type="button" class="'+(get(k).done?'on':'')+'">'+(get(k).done?'✔ Day complete (tap to undo)':'Mark this day complete')+'</button></div>';
     prev=k>1?k-1:0;next=k<30?k+1:31;
   }
@@ -211,6 +252,7 @@ function drawNav(){
   var sn=$('sn'),keep=sn.scrollTop;sn.innerHTML=h;sn.scrollTop=keep;
   sn.querySelectorAll('button').forEach(function(b){b.onclick=function(){render(+b.getAttribute('data-k'))}});
   var c=sn.querySelector('.cur');if(c&&sn.offsetParent!==null){var r=c.getBoundingClientRect(),q=sn.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)sn.scrollTop+=r.top-q.top-60}}
+function preBlock(k,label){var PR=window.D30P&&window.D30P[k];return PR?'<div class="pre"><button type="button" id="pr" aria-expanded="false">📘 '+label+' <span id="pa">Show ▾</span></button><div class="pb hide" id="pbd">'+preHtml(PR)+'</div></div>':''}
 function preHtml(p){
   var h='<h3>What this is</h3>'+P(p.what)+'<h3>What we will do, and why</h3>';
   p.plan.forEach(function(x){h+='<div class="pl"><b>'+E(x[0])+'</b>'+R(x[1])+'</div>'});
@@ -259,12 +301,25 @@ async function load(){
   var r=await sb.from(TABLE).select('day,note,steps,done,updated_at').eq('user_id',uid);
   if(!r.error&&r.data){r.data.forEach(function(x){var t=new Date(x.updated_at).getTime(),l=S[x.day];if(!l||(l.t||0)<=t){S[x.day]={note:x.note||'',steps:x.steps||{},done:!!x.done,t:t}}else pend[x.day]=1});cache();if(Object.keys(pend).length)flush()}
   else say('Notes saved on this device')}
+var hasSes=false,wantSign=false,OV=false,TK=false;
+function applyView(){
+  if(VF){['land','sign','app','tk'].forEach(function(i){$(i).classList.add('hide')});$('vf').classList.remove('hide');if(window.tkVerify)window.tkVerify(VF,$('vf'));return}
+  var landOn=hasSes?OV:!wantSign;
+  $('land').classList.toggle('hide',!landOn);$('sign').classList.toggle('hide',hasSes||!wantSign);$('app').classList.toggle('hide',!hasSes||OV||TK);$('tk').classList.toggle('hide',!hasSes||OV||!TK);$('tkb').textContent=TK?'Back to course':'Toolkit';if(hasSes&&TK&&!OV&&window.tkRender){window.tkRender($('tk'));window.scrollTo(0,0)}
+  $('ov').textContent=OV?'Back to course':'About';
+  if(landOn){$('land').innerHTML=window.landHtml?window.landHtml():'';window.scrollTo(0,0)}}
+$('land').addEventListener('click',function(e){var b=e.target.closest('[data-land]');if(!b)return;e.preventDefault();var w=b.getAttribute('data-land');
+  if(w==='jobs'){var j=document.getElementById('jobs');if(j)j.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(hasSes)OV=false;else wantSign=true;applyView()});
+$('bk').onclick=function(){wantSign=false;applyView()};
+$('ov').onclick=function(){OV=!OV;TK=false;applyView()};
+$('tkb').onclick=function(){TK=!TK;OV=false;applyView()};
 async function state(){
   var s=await sb.auth.getSession(),ses=s.data&&s.data.session;
-  ['sign'].forEach(function(i){$(i).classList.toggle('hide',!!ses)});$('app').classList.toggle('hide',!ses);
-  ['bd','fm','fp','so'].forEach(function(i){$(i).classList.toggle('hide',!ses)});
+  hasSes=!!ses;applyView();
+  ['bd','fm','fp','so','ov','tkb'].forEach(function(i){$(i).classList.toggle('hide',!ses)});
   if(!ses){uid=null;return}
-  uid=ses.user.id;await load();
+  uid=ses.user.id;window.D30USER={id:uid,email:String(ses.user.email||'').toLowerCase()};window.TKSTAFF=false;try{sb.rpc('d30_is_staff').then(function(r){window.TKSTAFF=!!(r&&r.data)},function(){})}catch(e){}if(window.tkPull)window.tkPull();await load();
   var k=parseInt((location.hash||'').slice(1),10);if(isNaN(k)||k<0||k>31){try{k=parseInt(localStorage.getItem(LK),10)}catch(e){}}
   if(isNaN(k)||k<0||k>31)k=0;render(k);
   if(!sessionStorage.getItem('d30_logged')){sessionStorage.setItem('d30_logged','1');try{sb.from('app_visit_log').insert({app:APP,page:'reader',event:'view'}).then(function(){},function(){})}catch(e){}}}
@@ -272,6 +327,7 @@ $('go').onclick=async function(){$('err').textContent='';var r=await sb.auth.sig
 $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click()});
 $('so').onclick=async function(){await flush();await sb.auth.signOut();sessionStorage.removeItem('d30_logged');state()};
 window.addEventListener('hashchange',function(){var k=parseInt(location.hash.slice(1),10);if(uid&&!isNaN(k)&&k>=0&&k<=31&&k!==cur)render(k)});
+if(window.landLoad)window.landLoad(sb,function(){if(!$('land').classList.contains('hide'))$('land').innerHTML=window.landHtml()});
 state();
 })();
 </script>
