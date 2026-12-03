@@ -14,7 +14,7 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 var cur=0;
 window.tkRender=function(root){
   var M=window.TKM.filter(function(m){return !m.show||m.show()});if(cur>=M.length)cur=0;
-  var h='<div class="tk"><h1>Career toolkit</h1><p class="sub">Practice tools that turn the lab into interview readiness. Everything here stays on this device unless stated.</p><div class="tkn" role="tablist">';
+  var h='<div class="tk"><h1>Career toolkit</h1><p class="sub">Practice tools that turn the lab into interview readiness. Everything here stays on this device unless stated. Need topics beyond the course? <a href="'+((window.D30L&&window.D30L.addon&&window.D30L.addon.url)||'#')+'" target="_blank" rel="noopener noreferrer">Open the S/4HANA Security Add-On course ›</a></p><div class="tkn" role="tablist">';
   M.forEach(function(m,i){h+='<button type="button" role="tab" data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+m.label+'</button>'});
   h+='</div><div id="tkbody">'+M[cur].html()+'</div></div>';
   root.innerHTML=h;
