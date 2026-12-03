@@ -8,21 +8,22 @@ var INFO={
 'Thirty_Days_Interview_Readiness_Evidence.docx':['Interview Readiness Evidence','Job evidence, skills-to-days table and feature narrative.']};
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function sbc(){return window.D30SB||window.sb||null}
+function css(){if(document.getElementById('admcss'))return;var s=document.createElement('style');s.id='admcss';s.textContent='.adm{padding:10px 12px;max-width:820px;margin:0 auto}.adm h2{font-size:18px;margin:2px 0 4px}.adm p{font-size:13px;margin:2px 0 6px}.adm .ar{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0}.adm .at{min-width:0;flex:1}.adm .at b{display:block;font-size:14px}.adm .at span{display:block;font-size:12px;color:var(--muted,#667)}.adm .sm{background:var(--blue);color:#fff;border:0;border-radius:7px;padding:6px 12px;font-size:13px;font-weight:700;width:auto;margin:0;flex:none}.adm input[type=file]{font-size:12px;max-width:60%}';document.head.appendChild(s)}
 window.admRender=async function(el){
   var sb=sbc();
-  el.innerHTML='<div class="card"><h2>Admin: documents</h2><p class="muted">Loading…</p></div>';
-  if(!sb||!window.TKSTAFF){el.innerHTML='<div class="card"><h2>Admin</h2><p>This area is for instructors and administrators.</p></div>';return}
+  css();el.innerHTML='<div class="adm"><h2>Admin: documents</h2><p class="muted">Loading…</p></div>';
+  if(!sb||!window.TKSTAFF){el.innerHTML='<div class="adm"><h2>Admin</h2><p>This area is for instructors and administrators.</p></div>';return}
   var r=await sb.storage.from(BK).list('',{limit:100,sortBy:{column:'name',order:'asc'}});
-  var h='<div class="card"><h2>Admin: documents</h2><p class="muted">Word documents for staff only. They are stored in a private area that only instructor and administrator accounts can open. Downloads are one-time links.</p>';
+  var h='<div class="adm"><h2>Admin: documents</h2><p class="muted">Staff only. Stored in a private area; downloads are one-time links.</p>';
   if(r.error){h+='<p>The documents could not be loaded: '+E(r.error.message)+'</p>'}
   else{
     var rows=(r.data||[]).filter(function(f){return f.name&&f.name.charAt(0)!=='.'});
     if(!rows.length)h+='<p>No documents have been added yet.</p>';
     rows.forEach(function(f){var i=INFO[f.name]||[f.name.replace(/_/g,' ').replace(/\.docx$/i,''),''];
-      h+='<div class="qa"><p class="qq">'+E(i[0])+'</p>'+(i[1]?'<p>'+E(i[1])+'</p>':'')+'<button class="btn" data-dl="'+E(f.name)+'" type="button">Download</button></div>'});
+      h+='<div class="ar"><div class="at"><b>'+E(i[0])+'</b><span>'+E(i[1])+'</span></div><button class="sm" data-dl="'+E(f.name)+'" type="button">Download</button></div>'});
   }
   h+='<p id="admmsg" class="muted"></p>';
-  h+='<div id="admup" class="hide"><h3>Add or replace a document</h3><p class="muted">Choose a .docx file. A file with the same name replaces the old one.</p><input type="file" id="admf" accept=".docx"><button class="btn alt" id="admgo" type="button">Upload</button></div></div>';
+  h+='<div id="admup" class="hide"><b>Add or replace a document</b> <span class="muted">(.docx; same name replaces)</span><div class="ar"><input type="file" id="admf" accept=".docx"><button class="sm" id="admgo" type="button">Upload</button></div></div></div>';
   el.innerHTML=h;
   var msg=el.querySelector('#admmsg');
   el.querySelectorAll('[data-dl]').forEach(function(b){b.onclick=async function(){
