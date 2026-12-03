@@ -8,9 +8,9 @@ body{font:var(--fs)/1.5 Arial,Helvetica,sans-serif;background:var(--bg);color:va
 button{font:inherit;cursor:pointer}
 .hide{display:none!important}
 /* top bar */
-.top{position:sticky;top:0;z-index:30;background:#1f3864;color:#fff;padding:8px 12px;display:flex;gap:8px;align-items:center}
+.top{position:sticky;top:0;z-index:30;background:#1f3864;color:#fff;padding:6px 10px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .top .ttl{flex:1;min-width:0;line-height:1.2}.top .ttl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .ttl small{opacity:.8;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
-.tb{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;min-width:40px;height:40px;padding:0 10px;font-size:15px;font-weight:700}
+.tb{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;min-width:34px;height:34px;padding:0 9px;font-size:13px;font-weight:700}
 .tb:hover{background:rgba(255,255,255,.26)}
 /* sign in */
 .sign{max-width:460px;margin:24px auto;padding:0 16px}
@@ -141,6 +141,7 @@ table.t{display:block;max-width:100%;overflow-x:auto}
 </style></head><body>
 <div class="top"><div class="ttl"><small>TIB Systems LLC · Hands-On Reader</small><b>Thirty Days in the Trenches</b></div>
 <button class="tb hide" id="tkb" type="button">Toolkit</button>
+<button class="tb hide" id="hlpb" type="button">Help</button>
 <button class="tb hide" id="admb" type="button">Admin</button>
 <button class="tb hide" id="ov" type="button">About</button>
 <button class="tb hide" id="bd" type="button" aria-label="Open the day list">Days</button>
@@ -150,6 +151,7 @@ table.t{display:block;max-width:100%;overflow-x:auto}
 <section id="land" class="hide"></section>
 <section id="tk" class="hide"></section>
 <section id="adm" class="hide"></section>
+<section id="hp" class="hide"></section>
 <section id="vf" class="hide"></section>
 <section class="sign hide" id="sign"><div class="card"><button class="back" id="bk" type="button">‹ About the course</button><h2>Sign in with your TIB account</h2><p>Use the email and password for your enrolled TIB account. Your notes and progress are saved to your account.</p>
 <label for="em">Email</label><input id="em" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
@@ -180,6 +182,8 @@ table.t{display:block;max-width:100%;overflow-x:auto}
 <script src="tk_kit.js"></script>
 <script src="tk_pro.js"></script>
 <script src="admin.js"></script>
+<script src="roadmap.js"></script>
+<script src="guide.js"></script>
 <script>
 (function(){
 var sb=supabase.createClient('https://blfgwysgekfqhcafofhe.supabase.co','sb_publishable_ThLetpd4hj49fjce-kXoFA_v4ghwIqV');
@@ -304,25 +308,26 @@ async function load(){
   var r=await sb.from(TABLE).select('day,note,steps,done,updated_at').eq('user_id',uid);
   if(!r.error&&r.data){r.data.forEach(function(x){var t=new Date(x.updated_at).getTime(),l=S[x.day];if(!l||(l.t||0)<=t){S[x.day]={note:x.note||'',steps:x.steps||{},done:!!x.done,t:t}}else pend[x.day]=1});cache();if(Object.keys(pend).length)flush()}
   else say('Notes saved on this device')}
-var hasSes=false,wantSign=false,OV=false,TK=false,AD=false;
+var hasSes=false,wantSign=false,OV=false,TK=false,AD=false,HP=false;
 function applyView(){
-  if(VF){['land','sign','app','tk','adm'].forEach(function(i){$(i).classList.add('hide')});$('vf').classList.remove('hide');if(window.tkVerify)window.tkVerify(VF,$('vf'));return}
+  if(VF){['land','sign','app','tk','adm','hp'].forEach(function(i){$(i).classList.add('hide')});$('vf').classList.remove('hide');if(window.tkVerify)window.tkVerify(VF,$('vf'));return}
   var landOn=hasSes?OV:!wantSign;
-  $('land').classList.toggle('hide',!landOn);$('sign').classList.toggle('hide',hasSes||!wantSign);$('app').classList.toggle('hide',!hasSes||OV||TK||AD);$('tk').classList.toggle('hide',!hasSes||OV||!TK||AD);$('adm').classList.toggle('hide',!hasSes||OV||!AD);$('admb').textContent=AD?'Back to course':'Admin';if(hasSes&&AD&&!OV&&window.admRender){window.admRender($('adm'));window.scrollTo(0,0)}$('tkb').textContent=TK?'Back to course':'Toolkit';if(hasSes&&TK&&!OV&&window.tkRender){window.tkRender($('tk'));window.scrollTo(0,0)}
+  $('land').classList.toggle('hide',!landOn);$('sign').classList.toggle('hide',hasSes||!wantSign);$('app').classList.toggle('hide',!hasSes||OV||TK||AD||HP);$('tk').classList.toggle('hide',!hasSes||OV||!TK||AD||HP);$('adm').classList.toggle('hide',!hasSes||OV||!AD||HP);$('hp').classList.toggle('hide',!hasSes||OV||!HP);$('hlpb').textContent=HP?'Back to course':'Help';if(hasSes&&HP&&!OV&&window.helpRender){window.helpRender($('hp'));window.scrollTo(0,0)}$('admb').textContent=AD?'Back to course':'Admin';if(hasSes&&AD&&!OV&&window.admRender){window.admRender($('adm'));window.scrollTo(0,0)}$('tkb').textContent=TK?'Back to course':'Toolkit';if(hasSes&&TK&&!OV&&window.tkRender){window.tkRender($('tk'));window.scrollTo(0,0)}
   $('ov').textContent=OV?'Back to course':'About';
   if(landOn){$('land').innerHTML=window.landHtml?window.landHtml():'';window.scrollTo(0,0)}}
 $('land').addEventListener('click',function(e){var b=e.target.closest('[data-land]');if(!b)return;e.preventDefault();var w=b.getAttribute('data-land');
   if(w==='jobs'){var j=document.getElementById('jobs');if(j)j.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(hasSes)OV=false;else wantSign=true;applyView()});
 $('bk').onclick=function(){wantSign=false;applyView()};
-$('ov').onclick=function(){OV=!OV;TK=false;AD=false;applyView()};
-$('admb').onclick=function(){AD=!AD;OV=false;TK=false;applyView()};
-$('tkb').onclick=function(){TK=!TK;OV=false;AD=false;applyView()};
+$('ov').onclick=function(){OV=!OV;TK=false;AD=false;HP=false;applyView()};
+$('hlpb').onclick=function(){HP=!HP;OV=false;TK=false;AD=false;applyView()};
+$('admb').onclick=function(){AD=!AD;OV=false;TK=false;HP=false;applyView()};
+$('tkb').onclick=function(){TK=!TK;OV=false;AD=false;HP=false;applyView()};
 async function state(){
   var s=await sb.auth.getSession(),ses=s.data&&s.data.session;
   hasSes=!!ses;applyView();
-  ['bd','fm','fp','so','ov','tkb'].forEach(function(i){$(i).classList.toggle('hide',!ses)});
-  if(!ses){uid=null;window.TKSTAFF=false;AD=false;$('admb').classList.add('hide');return}
+  ['bd','fm','fp','so','ov','tkb','hlpb'].forEach(function(i){$(i).classList.toggle('hide',!ses)});
+  if(!ses){uid=null;window.TKSTAFF=false;AD=false;HP=false;$('admb').classList.add('hide');return}
   uid=ses.user.id;window.D30USER={id:uid,email:String(ses.user.email||'').toLowerCase()};window.TKSTAFF=false;try{sb.rpc('d30_is_staff').then(function(r){window.TKSTAFF=!!(r&&r.data);$('admb').classList.toggle('hide',!window.TKSTAFF)},function(){})}catch(e){}if(window.tkPull)window.tkPull();await load();
   var k=parseInt((location.hash||'').slice(1),10);if(isNaN(k)||k<0||k>31){try{k=parseInt(localStorage.getItem(LK),10)}catch(e){}}
   if(isNaN(k)||k<0||k>31)k=0;render(k);
