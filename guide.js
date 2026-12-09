@@ -35,7 +35,8 @@ function body(){
  return h}
 window.helpRender=function(el){css();
  var T=[['rm','Roadmap'],['rg','Reader guide'],['ag','Add-On guide']];
- el.innerHTML='<div class="hp"><h2>Help</h2><div class="tabs">'+T.map(function(t){return '<button type="button" data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><div id="hpb">'+body()+'</div></div>';
+ el.innerHTML='<div class="hp"><h2>Help</h2><p class="tip"><button type="button" class="sm" id="hptg" style="margin-left:0">Open the Trainee Guide (Word)</button> <span id="hptm"></span></p><div class="tabs">'+T.map(function(t){return '<button type="button" data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><div id="hpb">'+body()+'</div></div>';
+ var tg=el.querySelector('#hptg');if(tg)tg.onclick=function(){var sb=window.D30SB||window.sb,m=el.querySelector('#hptm'),F='TIB_SAP_Security_Trainee_Guide.docx';if(!sb){m.textContent='Sign in first.';return}m.textContent='Preparing...';sb.storage.from('d30-admin-docs').createSignedUrl(F,60,{download:F}).then(function(x){if(x.error||!x.data){m.textContent='The guide is not available yet. Tell your instructor.';return}m.textContent='';location.href=x.data.signedUrl})};
  el.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){tab=b.getAttribute('data-t');window.helpRender(el)}});
  el.querySelectorAll('[data-rm]').forEach(function(c){c.onchange=function(){var d=rd();d[c.getAttribute('data-rm')]=c.checked;wr(d);var dt=c.closest('details');dt.classList.toggle('done',c.checked);var n=window.D30R.stages.filter(function(s){return d[s.n]}).length;el.querySelector('.prog').textContent=n+' of '+window.D30R.stages.length+' stages ticked. Tick a stage when you are done.'}});
 };
