@@ -52,7 +52,7 @@ function buildMenu(){
   var h='',items=[];
   items.push(['notes','My notes']);
   [].slice.call(top.querySelectorAll('.tb')).forEach(function(b){
-    if(b===mb||b.id==='sib'||b.classList.contains('hide'))return;
+    if(b===mb||b.id==='sib'||b.classList.contains('hide')||b.style.display==='none')return;
     if(b.id==='fm'||b.id==='fp'||b.id==='so')return;
     items.push([b.id||'x',NAMES[b.id]||b.textContent.trim(),b])});
   items.push(['whole',whole()?'Show one step at a time':'Show the whole day']);
@@ -108,7 +108,7 @@ function focusify(){
   var store=document.createElement('div');store.className='fo-store';
   var groups={},order=[];
   [].slice.call(art.children).forEach(function(n){
-    if(n===dh||n===pn||n===dr||n===procSec)return;
+    if(n.classList.contains('done-row')||n.classList.contains('pn')){n.style.display='none';return}if(n===dh||n===procSec)return;
     var g=group(n);if(!groups[g]){groups[g]=[];order.push(g)}groups[g].push(n);store.appendChild(n)});
   procSec.style.display='none';
   var fo=document.createElement('div');fo.className='fo';
